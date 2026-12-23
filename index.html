@@ -23,13 +23,12 @@ main{max-width:1200px;padding:0 24px 36px}
 [role=tablist]{display:flex;gap:26px}
 [role=tab]{padding:25px 8px 21px;background:white;border-radius:0;color:#475768;font-weight:700;font-size:19px;border-bottom:4px solid transparent}
 [role=tab][aria-selected=true]{border-color:var(--orange);color:var(--navy)}
-header{background:#edf4fc;color:var(--navy);border-radius:0;padding:30px 36px 32px;margin:0;position:relative;isolation:isolate;box-shadow:0 0 0 100vmax #edf4fc;clip-path:inset(0 -100vmax)}
+header{background:#edf4fc;color:var(--navy);border-radius:0;padding:30px 36px 32px;margin:0;box-shadow:0 0 0 100vmax #edf4fc;clip-path:inset(0 -100vmax)}
 header h2{font-size:30px;letter-spacing:-1.4px;margin:0 0 20px}
 .cards{gap:0}
 .cards div{border:0;border-left:1px solid #cbd9e9;padding-left:32px;color:#4e647b;font-size:14px}
 .cards div:first-child{border:0;padding:0}
 .cards strong{font-size:32px;line-height:1.45;color:var(--navy);letter-spacing:-1px}
-header svg{position:absolute;width:240px;right:-15px;top:0;z-index:-1}
 nav{gap:0;margin:0;border-bottom:1px solid #ced8e4;justify-content:flex-start}
 nav a{font-size:16px;display:block;text-decoration:none;font-weight:650;padding:15px 22px;color:var(--ink)}
 nav a:first-child{padding-left:0}
@@ -51,7 +50,7 @@ summary{font-weight:600}
 @media(max-width:810px){
 main{padding:0 16px 26px}
 .mast{gap:15px;min-height:62px;justify-content:space-between}
-.mast small,header svg{display:none}
+.mast small{display:none}
 .mast h1{font-size:17px;gap:6px}.mark{width:22px;height:21px}
 [role=tablist]{gap:12px}[role=tab]{padding:19px 3px 14px;font-size:16px}
 header{padding:20px 0}header h2{font-size:23px;margin-bottom:12px}
@@ -63,6 +62,12 @@ nav{justify-content:space-between}nav a{padding:12px 0;font-size:13px}
 section{padding:16px}section h2{font-size:19px}
 }
 [role=tabpanel]{scroll-margin-top:90px}
+
+header .cards strong,#ilead>b,.ikpis strong,strong.highlight{
+ font-weight:800;text-decoration-line:underline;text-decoration-color:var(--orange);
+ text-decoration-thickness:.105em;text-underline-offset:.16em;text-decoration-skip-ink:none
+}
+strong.highlight{color:var(--navy)}
 </style>
 <main id="top">
 <div class="mast"><h1><span class="mark"></span>연금·투자 통계</h1>
@@ -71,7 +76,7 @@ section{padding:16px}section h2{font-size:19px}
 <button id="ti" role="tab" aria-controls="isa" aria-selected="false" tabindex="-1">ISA</button>
 </div><small>주요 통계 최근 조회　2026.12.21</small></div>
 <div id="pension" role="tabpanel" aria-labelledby="tp">
-<header><svg viewBox="0 0 240 110" aria-hidden="true"><path d="M0 80Q125 90 256 -5" fill="none" stroke="#cadff6" stroke-width="19"/><path d="M40 72Q156 91 247 14" fill="none" stroke="#f58220" stroke-width="3"/></svg><h2>퇴직연금 시장 현황</h2><div class="cards"></div></header>
+<header><h2>퇴직연금 시장 현황</h2><div class="cards"></div></header>
 <nav><a href="#market">시장 규모</a><a href="#coverage">도입과 가입</a><a href="#management">적립금 운용</a><a href="#income">수령 방식</a></nav>
 <h2 class="chapter" id="market"><span>01</span>퇴직연금 시장 규모</h2>
 <div class="grid"></div>
@@ -314,7 +319,7 @@ render()
 <section id="payout">
 <small>만 55세 이상 신규 수급개시 계좌　/　2018~2025년 중</small>
 <h2>연금과 일시금 수령 비중 추이</h2><p>2019년은 후속 자료에 비중만 있어 계좌 수와 금액의 분모를 확인할 수 없습니다. 두 그래프와 표에서 공란으로 두고 상세 조회와 CSV에서 제외했습니다. 2018년은 업무보고서 수정에 따라 달라질 수 있습니다.</p>
-<p>2024년에 연금 수령액이 전체 수급개시 금액의 절반을 넘었습니다. 2025년 연금 수령 비중은 계좌 수 기준 16.5%, 금액 기준 61.6%입니다.</p>
+<p>2024년에 연금 수령액이 전체 수급개시 금액의 절반을 넘었습니다. 2025년 연금 수령 비중은 <strong class="highlight">계좌 수 기준 16.5%</strong>, <strong class="highlight">금액 기준 61.6%</strong>입니다.</p>
 <div class="fh-pair"></div>
 <p>왼쪽 숫자는 연금, 오른쪽 숫자는 일시금 비중입니다. 연도별 전체 수급개시 계좌 수와 수급개시 금액을 각각 100%로 두고 일시금 비중은 각 연도 원표 기준으로 표시했습니다. 한 사람이 여러 계좌를 가질 수 있습니다.</p>
 <details><summary>출처와 공표일</summary>
@@ -378,7 +383,7 @@ root.querySelector('#rcAll').innerHTML='<table><thead><tr><th>연도</th>'+['좌
 
 </div>
 <div id="isa" role="tabpanel" aria-labelledby="ti" hidden>
-<header><svg viewBox="0 0 240 110" aria-hidden="true"><path d="M0 80Q125 90 256 -5" fill="none" stroke="#cadff6" stroke-width="19"/><path d="M40 72Q156 91 247 14" fill="none" stroke="#f58220" stroke-width="3"/></svg><h2>개인종합자산관리계좌(ISA)</h2><div class="cards"></div></header>
+<header><h2>개인종합자산관리계좌(ISA)</h2><div class="cards"></div></header>
 <nav><a href="#monthly">시장 규모</a><a href="#isaDetail">유형과 업권</a><a href="#isaMore">연령과 상품</a></nav>
 <h2 class="chapter"><span>01</span>ISA 시장 규모</h2>
 <div id="monthly"></div>
@@ -592,7 +597,7 @@ render();window.addEventListener('resize',render)
 <label>기준 월말 <select id="amDate"></select></label>
 <h3>투자원금과 편입자산 평가금액</h3>
 <p id="isaNote" aria-live="polite"></p>
-<p>가입현황은 투자원금, 운용현황은 편입자산의 평가금액을 집계합니다. 차액은 평가금액에서 투자원금을 뺀 값입니다. 기간 수익률이나 월간 유입액을 뜻하지 않습니다.</p>
+<p><strong class="highlight">가입현황은 투자원금</strong>, <strong class="highlight">운용현황은 편입자산의 평가금액</strong>을 집계합니다. 차액은 평가금액에서 투자원금을 뺀 값입니다. 기간 수익률이나 월간 유입액을 뜻하지 않습니다.</p>
 <h3>연령별 계좌와 가입금액</h3>
 <label>지표 <select id="amAge"><option>계좌 수와 가입금액 비중</option><option>계좌당 평균 가입금액</option></select></label>
 <div id="amA"></div>
